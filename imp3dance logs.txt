@@ -1,0 +1,104 @@
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ nano messy.log
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ sed '/INFO/d; /OK/d; /[Rr]andom/d; /[Nn]oise/d' messy.log > clean.log
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ grep "Failed password" clean.log
+[WARNING] Failed password for root from 192.168.1.10
+Failed password for root from 192.168.1.10
+ERROR: Failed password from 10.0.0.5
+Failed password from 10.0.0.5
+[ALERT] Failed password from 10.0.0.5
+Failed password from 203.0.113.50
+Failed password from 203.0.113.50
+Failed password from 203.0.113.50
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ sed -E 's/.*Failed password/[ALERT] Failed password/g' clean.log
+[ALERT] Failed password for root from 192.168.1.10
+[ALERT] Failed password for root from 192.168.1.10
+Accepted password for admin from 192.168.1.5
+[ALERT] Failed password from 10.0.0.5
+[ALERT] Failed password from 10.0.0.5
+[ALERT] Failed password from 10.0.0.5
+Accepted login from 203.0.113.50
+[ALERT] Failed password from 203.0.113.50
+[ALERT] Failed password from 203.0.113.50
+[ALERT] Failed password from 203.0.113.50
+#FLAG{log_cleaning_started}
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ sed -nE 's/.*([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}).*/\1/p' clean.log
+2.168.1.10
+2.168.1.10
+2.168.1.5
+0.0.0.5
+0.0.0.5
+0.0.0.5
+3.0.113.50
+3.0.113.50
+3.0.113.50
+3.0.113.50
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ sed -nE 's/.*([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}).*/\1/p' clean.log | sort | uniq -c
+      3 0.0.0.5
+      2 2.168.1.10
+      1 2.168.1.5
+      4 3.0.113.50
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ sed -nE 's/.*([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}).*/\1/p' clean.log | sort | uniq -c | awk '$1 > 2'
+      3 0.0.0.5
+      4 3.0.113.50
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ sed -E 's/[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}/XXX.XXX.XXX.XXX/g' messy.log
+[INFO] System started
+[WARNING] Failed password for root from XXX.XXX.XXX.XXX
+Random text here
+Failed password for root from XXX.XXX.XXX.XXX
+Accepted password for admin from XXX.XXX.XXX.XXX
+ERROR: Failed password from XXX.XXX.XXX.XXX
+User login OK
+Failed password from XXX.XXX.XXX.XXX
+[ALERT] Failed password from XXX.XXX.XXX.XXX
+Noise noise noise
+Accepted login from XXX.XXX.XXX.XXX
+Failed password from XXX.XXX.XXX.XXX
+Failed password from XXX.XXX.XXX.XXX
+Failed password from XXX.XXX.XXX.XXX
+#FLAG{log_cleaning_started}
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ sed -e 's/Failed/[ALERT]/g' -e 's/Accepted/[SUCCESS]/g' clean.log
+[WARNING] [ALERT] password for root from 192.168.1.10
+[ALERT] password for root from 192.168.1.10
+[SUCCESS] password for admin from 192.168.1.5
+ERROR: [ALERT] password from 10.0.0.5
+[ALERT] password from 10.0.0.5
+[ALERT] [ALERT] password from 10.0.0.5
+[SUCCESS] login from 203.0.113.50
+[ALERT] password from 203.0.113.50
+[ALERT] password from 203.0.113.50
+[ALERT] password from 203.0.113.50
+#FLAG{log_cleaning_started}
+                                                                             
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ tail -f messy.log
+ERROR: Failed password from 10.0.0.5
+User login OK
+Failed password from 10.0.0.5
+[ALERT] Failed password from 10.0.0.5
+Noise noise noise
+Accepted login from 203.0.113.50
+Failed password from 203.0.113.50
+Failed password from 203.0.113.50
+Failed password from 203.0.113.50
+#FLAG{log_cleaning_started}
+Failed password from 45.33.32.1
+
+┌──(imp3dance㉿imp3dance)-[~]
+└─$ echo "Failed password from 45.33.32.1" >> messy.log

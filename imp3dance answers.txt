@@ -1,0 +1,19 @@
+Why are messy logs dangerous in cybersecurity analysis? They hide critical Indicators of Compromise (IOCs) within noise, increasing the time it takes to detect an attacker.
+
+Which types of logs did you remove and why? Normal traffic ([INFO], OK, Noise). Removing them isolates actual security anomalies.
+
+Why do analysts focus on “Failed password” logs first? They serve as the primary, immediate perimeter tripwire for brute-force attacks.
+
+Why is log normalization important before analysis? It standardizes distinct formats so automated security tools (SIEMs) can parse the data without breaking.
+
+What pattern is used to identify an IP address? A regular expression matching four numeric octets separated by literal dots: [0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}
+
+Which IP appears most frequently? 203.0.113.50 (4 static entries).
+
+Which IP is performing a brute force attack? 203.0.113.50 (primary external threat) and 10.0.0.5 (internal threat).
+
+Why is masking sensitive data important in reports? To protect Personally Identifiable Information (PII) and comply with privacy frameworks (e.g., GDPR).
+
+How does combining multiple replacements improve efficiency? It processes all string replacements in a single memory pass rather than rewriting the file to disk multiple times.
+
+What advantage does real-time monitoring give a SOC analyst? It minimizes attacker dwell time by allowing immediate containment mid-attack.
